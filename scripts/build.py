@@ -1,7 +1,7 @@
 """Build live births in Italy every year since 1862, at current borders, from ISTAT.
 
 1862-1998: ISTAT Serie storiche, Tavola 2.3 (population, live births, deaths and rates, 1862-2014, current borders),
-           archive/istat-serie-storiche-tavola-2.3.xls (births in thousands; exact counts from 1961).
+           archive/istat-serie-storiche-tavola-2.3.xls (births and deaths in thousands to 1951, exact from 1952).
 1999 on:   ISTAT data warehouse, dataflow 25_74_DF_DCIS_NATI2_1 (live births of residents), SDMX-CSV, Italy total.
 The two agree exactly for 1999-2014, the years both cover.
 Writes data/births.csv. Needs xlrd. Run: python3 scripts/build.py
