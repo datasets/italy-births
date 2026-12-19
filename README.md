@@ -1,4 +1,4 @@
-Italy recorded 355,772 births in 2025, the fewest since the country was unified in the 1860s. It was the 17th fall in a row, down from 577,000 in 2008, and fewer births than in 1918, a year of war and influenza (676,000). In 1964, at the height of the baby boom, Italy had three times as many (1.04 million). This dataset gives live births in Italy every year since 1862, at today's borders, from ISTAT, the national statistics office.
+Italy recorded about 356,000 births in 2025 (355,772), the fewest since the country was unified in the 1860s. It was the 17th fall in a row, down from 577,000 in 2008, and fewer births than in 1918, a year of war and influenza (676,000). In 1964, at the height of the baby boom, Italy had three times as many (1.04 million). This dataset gives live births in Italy every year since 1862, at today's borders, from ISTAT, the national statistics office.
 
 ## What stands out
 
