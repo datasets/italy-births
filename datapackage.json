@@ -1,0 +1,145 @@
+{
+  "name": "italy-births",
+  "title": "Births in Italy since 1862",
+  "description": "Italy recorded 355,772 births in 2025, the fewest since the country was unified in the 1860s and the 17th fall in a row; that is a third of the births of 1964 and fewer than in 1918, a year of war and flu. Live births every year since 1862 at today's borders, with population, deaths and the birth rate to 1998, from ISTAT. Updated annually.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (ISTAT legal notes: CC BY 4.0 unless otherwise stated); credit ISTAT"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISTAT, Serie storiche, Tavola 2.3: Popolazione residente, nati vivi, morti ... Anni 1862-2014 ai confini attuali",
+      "path": "https://seriestoriche.istat.it/"
+    },
+    {
+      "title": "ISTAT data warehouse, live births (dataflow 25_74_DF_DCIS_NATI2_1)",
+      "path": "https://esploradati.istat.it/databrowser/#/en/dw/categories/IT1,POP,1.0/POP_BIRTHFERT"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "births",
+      "path": "data/births.csv",
+      "title": "Live births in Italy per year, 1862-2025, at current borders",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "live_births",
+            "type": "integer",
+            "description": "Live births in Italy within today's borders (to 1960 rounded to the nearest thousand in the source)."
+          },
+          {
+            "name": "population_start_of_year",
+            "type": "integer",
+            "description": "Resident population on 1 January, current borders (to 1998; from the historical table, in thousands until 1960)."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths in the year (to 1998)."
+          },
+          {
+            "name": "birth_rate_per_1000",
+            "type": "number",
+            "description": "Live births per 1,000 residents (to 1998)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "ISTAT table each year comes from."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "births",
+      "title": "Italy had 356,000 births in 2025, the fewest since unification",
+      "description": "Live births in Italy each year at today's borders, 1862-2025 (ISTAT).",
+      "resources": [
+        "births"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.live_births)/1000000",
+            "as": "m"
+          }
+        ],
+        "mark": {
+          "type": "area",
+          "line": {
+            "color": "#111827"
+          },
+          "color": "#d1d5db"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1862,
+                2025
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "m",
+            "type": "quantitative",
+            "axis": {
+              "title": "Live births (millions)",
+              "format": ".1f"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "live_births",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Live births"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
